@@ -1,87 +1,54 @@
 (() => {
   'use strict';
-
-  const navToggle = document.getElementById('navToggle');
-  const primaryNav = document.getElementById('primaryNav');
-
-  if (navToggle && primaryNav) {
-    navToggle.addEventListener('click', () => {
-      const isOpen = navToggle.getAttribute('aria-expanded') === 'true';
-      navToggle.setAttribute('aria-expanded', String(!isOpen));
-      navToggle.setAttribute('aria-label', isOpen ? 'Open menu' : 'Close menu');
-      primaryNav.classList.toggle('open', !isOpen);
+  const toggle = document.getElementById('navToggle');
+  const nav = document.getElementById('mainNav');
+  if (toggle && nav) {
+    toggle.addEventListener('click', () => {
+      const open = toggle.getAttribute('aria-expanded') === 'true';
+      toggle.setAttribute('aria-expanded', String(!open));
+      toggle.setAttribute('aria-label', open ? 'Open menu' : 'Close menu');
+      nav.classList.toggle('open', !open);
     });
-
-    primaryNav.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', () => {
-        primaryNav.classList.remove('open');
-        navToggle.setAttribute('aria-expanded', 'false');
-        navToggle.setAttribute('aria-label', 'Open menu');
-      });
-    });
+    nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      nav.classList.remove('open'); toggle.setAttribute('aria-expanded', 'false'); toggle.setAttribute('aria-label', 'Open menu');
+    }));
   }
-
-  const progressLine = document.getElementById('progressLine');
-  const updateProgress = () => {
-    if (!progressLine) return;
-    const total = document.documentElement.scrollHeight - window.innerHeight;
-    const progress = total > 0 ? (window.scrollY / total) * 100 : 0;
-    progressLine.style.width = `${Math.min(100, Math.max(0, progress))}%`;
-  };
-  window.addEventListener('scroll', updateProgress, { passive: true });
-  updateProgress();
-
-  const revealItems = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window) {
-    const observer = new IntersectionObserver((entries, currentObserver) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          currentObserver.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.1, rootMargin: '0px 0px -28px 0px' });
-    revealItems.forEach((item) => observer.observe(item));
-  } else {
-    revealItems.forEach((item) => item.classList.add('is-visible'));
-  }
-
-  const year = document.getElementById('year');
-  if (year) year.textContent = String(new Date().getFullYear());
-
-  const serviceSelect = document.getElementById('clientService');
-  document.querySelectorAll('[data-service]').forEach((link) => {
-    link.addEventListener('click', () => {
-      if (serviceSelect) serviceSelect.value = link.getAttribute('data-service') || '';
-    });
-  });
-
+  document.querySelectorAll('[data-year]').forEach(el => el.textContent = String(new Date().getFullYear()));
+  const items = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const io = new IntersectionObserver(entries => entries.forEach(entry => {
+      if (entry.isIntersecting) { entry.target.classList.add('visible'); io.unobserve(entry.target); }
+    }), {threshold: .12, rootMargin: '0px 0px -24px 0px'});
+    items.forEach(item => io.observe(item));
+  } else items.forEach(item => item.classList.add('visible'));
   const form = document.getElementById('projectForm');
   if (form) {
-    form.addEventListener('submit', (event) => {
+    const params = new URLSearchParams(window.location.search);
+    const service = params.get('service');
+    const serviceSelect = document.getElementById('service');
+    if (service && serviceSelect) {
+      const option = [...serviceSelect.options].find(o => o.text.toLowerCase() === service.toLowerCase());
+      if (option) serviceSelect.value = option.value;
+    }
+    form.addEventListener('submit', event => {
       event.preventDefault();
       if (!form.reportValidity()) return;
-
-      const formData = new FormData(form);
-      const name = String(formData.get('name') || '').trim();
-      const service = String(formData.get('service') || '').trim();
-      const budget = String(formData.get('budget') || 'Not decided').trim();
-      const brief = String(formData.get('brief') || '').trim();
+      const data = new FormData(form);
+      const name = String(data.get('name') || '').trim();
+      const email = String(data.get('email') || '').trim();
+      const serviceName = String(data.get('service') || '').trim();
+      const budget = String(data.get('budget') || 'Not decided').trim();
+      const timeline = String(data.get('timeline') || 'Flexible').trim();
+      const brief = String(data.get('brief') || '').trim();
       const message = [
-        'Hello DN STUDIOS, I would like to discuss a project.',
-        '',
-        `Name: ${name}`,
-        `Project: ${service}`,
-        `Approx. budget: ${budget}`,
-        '',
-        'Project details:',
-        brief,
-        '',
-        'Sent from dnstudios.site'
+        'Hello DN STUDIOS, I would like to discuss a project.', '',
+        `Name: ${name}`, `Email: ${email}`, `Service: ${serviceName}`,
+        `Budget: ${budget}`, `Timeline: ${timeline}`, '', 'Project brief:', brief,
+        '', 'Sent from dnstudios.site'
       ].join('\n');
-      const whatsappUrl = `https://wa.me/918780692285?text=${encodeURIComponent(message)}`;
-      const opened = window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
-      if (!opened) window.location.href = whatsappUrl;
+      const url = `https://wa.me/918780692285?text=${encodeURIComponent(message)}`;
+      const opened = window.open(url, '_blank', 'noopener,noreferrer');
+      if (!opened) window.location.href = url;
     });
   }
 })();
