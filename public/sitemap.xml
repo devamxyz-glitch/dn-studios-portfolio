@@ -1,15 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://dnstudios.site/</loc><changefreq>monthly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://dnstudios.site/services.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://dnstudios.site/work.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://dnstudios.site/pricing.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://dnstudios.site/studio.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://dnstudios.site/contact.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://dnstudios.site/legal/terms.html</loc><changefreq>monthly</changefreq><priority>0.3</priority></url>
-  <url><loc>https://dnstudios.site/legal/privacy.html</loc><changefreq>monthly</changefreq><priority>0.3</priority></url>
-  <url><loc>https://dnstudios.site/legal/refunds.html</loc><changefreq>monthly</changefreq><priority>0.3</priority></url>
-  <url><loc>https://dnstudios.site/legal/delivery.html</loc><changefreq>monthly</changefreq><priority>0.3</priority></url>
-  <url><loc>https://dnstudios.site/legal/disclaimer.html</loc><changefreq>monthly</changefreq><priority>0.3</priority></url>
-  <url><loc>https://dnstudios.site/legal/cookies.html</loc><changefreq>monthly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://dnstudios.site/</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://dnstudios.site/services.html</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://dnstudios.site/work.html</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://dnstudios.site/pricing.html</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://dnstudios.site/studio.html</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://dnstudios.site/contact.html</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://dnstudios.site/policies.html</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://dnstudios.site/legal/terms.html</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://dnstudios.site/legal/privacy.html</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://dnstudios.site/legal/refunds.html</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://dnstudios.site/legal/delivery.html</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://dnstudios.site/legal/disclaimer.html</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://dnstudios.site/legal/cookies.html</loc><lastmod>2026-12-20</lastmod></url>
 </urlset>
