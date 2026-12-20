@@ -1,0 +1,7 @@
+{
+  "name": "dn-studios-portfolio",
+  "compatibility_date": "2026-12-20",
+  "assets": {
+    "directory": "./public"
+  }
+}
