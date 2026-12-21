@@ -1,0 +1,19 @@
+
+/* DN STUDIOS SEO landing-page and editorial content */
+.seo-content{max-width:850px;margin:0 auto;color:var(--ink,#e9eef1)}
+.seo-content p,.seo-content li{font-size:16px;line-height:1.82;color:var(--muted,#aab7bf)}
+.seo-content h2{font-size:clamp(25px,4vw,38px);line-height:1.15;letter-spacing:-.035em;margin:52px 0 16px;color:var(--ink,#f5f7f8)}
+.seo-content h3{font-size:20px;margin:26px 0 10px;color:var(--ink,#f5f7f8)}
+.seo-content ul,.seo-content ol{padding-left:24px}
+.seo-content a{color:var(--acid,#c7ff4a);text-decoration:underline;text-underline-offset:4px}
+.seo-hero{padding:80px 0 48px;background:radial-gradient(circle at 82% 12%,rgba(71,157,181,.16),transparent 34%),linear-gradient(145deg,#080d14,#101b25)}
+.seo-hero .eyebrow{color:#9ab0bd}.seo-hero h1{max-width:900px;font-size:clamp(42px,7vw,82px);line-height:1.02;letter-spacing:-.055em;margin:22px 0}.seo-hero h1 span{color:var(--acid,#c7ff4a)}
+.seo-hero p{max-width:760px;font-size:18px;line-height:1.7;color:#afbec7}
+.seo-meta{font:11px var(--mono,monospace);letter-spacing:.12em;text-transform:uppercase;color:#8296a2;margin-top:25px}
+.seo-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:26px 0}
+.seo-card{border:1px solid rgba(143,170,183,.22);background:rgba(255,255,255,.025);border-radius:16px;padding:22px}
+.seo-card b{display:block;color:var(--ink,#fff);margin-bottom:8px}.seo-card p{margin:0;font-size:14px}
+.seo-callout{border-left:3px solid var(--acid,#c7ff4a);background:rgba(199,255,74,.06);padding:18px 22px;margin:28px 0;border-radius:0 12px 12px 0;color:#c4d0d6;line-height:1.7}
+.seo-table{width:100%;border-collapse:collapse;margin:22px 0}.seo-table th,.seo-table td{border-bottom:1px solid rgba(143,170,183,.2);text-align:left;padding:13px 10px;font-size:14px}.seo-table th{color:#f5f7f8}.seo-table td{color:#adbac2}
+.seo-related{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.seo-related a{display:block;padding:18px;border:1px solid rgba(143,170,183,.22);border-radius:14px;text-decoration:none;color:#eff5f7}.seo-related a:hover{border-color:var(--acid,#c7ff4a)}.seo-related small{display:block;color:#91a5b1;margin-top:7px}
+@media(max-width:680px){.seo-cards,.seo-related{grid-template-columns:1fr}.seo-hero{padding:58px 0 34px}.seo-content p,.seo-content li{font-size:15px}.seo-table th,.seo-table td{font-size:12px;padding:10px 6px}}
